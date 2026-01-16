@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Plano Profesional Avery - Piso 3</title>
+		<style>
+			:root {
+				--math-color: rgba(144, 238, 144, 0.4);
+				--cs-color: rgba(135, 206, 250, 0.4);
+			}
+
+			body {
+				font-family: "Segoe UI", sans-serif;
+				background: #1a1a1a;
+				color: white;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				padding: 20px;
+			}
+
+			/* Contenedor principal */
+			.map-container {
+				position: relative;
+				display: inline-block;
+				background: white;
+				line-height: 0;
+				border: 10px solid #333;
+				border-radius: 4px;
+			}
+
+			.map-img {
+				max-width: 1100px;
+				height: auto;
+			}
+
+			/* Estilo de las áreas de las casas */
+			.unit {
+				position: absolute;
+				cursor: pointer;
+				transition: all 0.2s ease;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				font-size: 9px;
+				font-weight: bold;
+				color: transparent; /* Oculto hasta el hover */
+			}
+
+			.unit:hover {
+				color: black;
+				box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.8);
+			}
+
+			/* Colores por zona */
+			.math {
+				background: transparent;
+			}
+			.math:hover {
+				background: var(--math-color);
+			}
+
+			.cs {
+				background: transparent;
+			}
+			.cs:hover {
+				background: var(--cs-color);
+			}
+
+			/* Ventana Emergente */
+			.modal {
+				display: none;
+				position: fixed;
+				z-index: 1000;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 100%;
+				background: rgba(0, 0, 0, 0.8);
+				backdrop-filter: blur(5px);
+			}
+			.modal-card {
+				background: white;
+				color: #222;
+				width: 420px;
+				margin: 60px auto;
+				border-radius: 12px;
+				overflow: hidden;
+				position: relative;
+				animation: slideIn 0.3s ease;
+			}
+			@keyframes slideIn {
+				from {
+					transform: translateY(30px);
+					opacity: 0;
+				}
+				to {
+					transform: translateY(0);
+					opacity: 1;
+				}
+			}
+
+			.m-img {
+				width: 100%;
+				height: 230px;
+				object-fit: cover;
+			}
+			.m-content {
+				padding: 25px;
+			}
+			.m-price {
+				color: #27ae60;
+				font-size: 26px;
+				font-weight: bold;
+			}
+			.m-close {
+				position: absolute;
+				right: 15px;
+				top: 10px;
+				font-size: 30px;
+				cursor: pointer;
+				color: white;
+				z-index: 2;
+			}
+		</style>
+	</head>
+	<body>
+		<h2>Control de Inventario Avery - 3rd Floor</h2>
+
+		<div class="map-container">
+			<img src="mapa.png" class="map-img" />
+
+			<div class="unit math" style="top: 86.5%; left: 4.5%; width: 8.5%; height: 8.5%" onclick="show(303)">303</div>
+			<div class="unit math" style="top: 86.5%; left: 18.5%; width: 8.5%; height: 8.5%" onclick="show(302)">302</div>
+			<div class="unit math" style="top: 80.5%; left: 19.5%; width: 7.5%; height: 6%" onclick="show(301)">301</div>
+			<div class="unit math" style="top: 80.5%; left: 5.5%; width: 8%; height: 6%" onclick="show(304)">304</div>
+			<div class="unit math" style="top: 74.5%; left: 6.5%; width: 8%; height: 6%" onclick="show(305)">305</div>
+			<div class="unit math" style="top: 68.5%; left: 7%; width: 8.5%; height: 6%" onclick="show(306)">306</div>
+			<div class="unit math" style="top: 62.5%; left: 7.5%; width: 8.5%; height: 6%" onclick="show(307)">307</div>
+			<div class="unit math" style="top: 56.5%; left: 8.5%; width: 9%; height: 6%" onclick="show(308)">308</div>
+			<div class="unit math" style="top: 50.5%; left: 9.5%; width: 8.5%; height: 6%" onclick="show(309)">309</div>
+			<div class="unit math" style="top: 43.5%; left: 10.5%; width: 8%; height: 7%" onclick="show(310)">310</div>
+
+			<div class="unit math" style="top: 43.5%; left: 22.5%; width: 8%; height: 7.5%" onclick="show(311)">311</div>
+			<div class="unit math" style="top: 51.5%; left: 22.5%; width: 8%; height: 7%" onclick="show(312)">312</div>
+			<div class="unit math" style="top: 58.5%; left: 21.5%; width: 8.5%; height: 7%" onclick="show(313)">313</div>
+			<div class="unit math" style="top: 65.5%; left: 21.5%; width: 8.5%; height: 7%" onclick="show(314)">314</div>
+			<div class="unit math" style="top: 72.5%; left: 21%; width: 8.5%; height: 7%" onclick="show(315)">315</div>
+
+			<div class="unit cs" style="top: 59.5%; left: 43.5%; width: 14.5%; height: 13.5%" onclick="show(359)">347</div>
+
+			<div class="unit cs" style="top: 43.5%; left: 83.5%; width: 7.5%; height: 6.5%" onclick="show(359)">359</div>
+			<div class="unit cs" style="top: 51.5%; left: 84.5%; width: 7.5%; height: 4.5%" onclick="show(360)">360</div>
+			<div class="unit cs" style="top: 56.5%; left: 85.5%; width: 6.5%; height: 5.5%" onclick="show(361)">361</div>
+			<div class="unit cs" style="top: 62.5%; left: 85.5%; width: 6.5%; height: 5.5%" onclick="show(362)">362</div>
+			<div class="unit cs" style="top: 67.5%; left: 85.5%; width: 7.5%; height: 6.5%" onclick="show(363)">363</div>
+			<div class="unit cs" style="top: 73.5%; left: 86.5%; width: 8%; height: 6.5%" onclick="show(364)">364</div>
+			<div class="unit cs" style="top: 79.5%; left: 87.5%; width: 8%; height: 6.5%" onclick="show(365)">365</div>
+			<div class="unit cs" style="top: 85.5%; left: 87.5%; width: 8%; height: 9.5%" onclick="show(366)">366</div>
+			<div class="unit cs" style="top: 79.5%; left: 73%; width: 8%; height: 6.5%" onclick="show(365)">368</div>
+			<div class="unit cs" style="top: 85.5%; left: 73.5%; width: 8.5%; height: 9.5%" onclick="show(366)">367</div>
+
+			<div class="unit math" style="top: 2%; left: 11.5%; width: 5%; height: 5%" onclick="show(303)">303</div>
+			<div class="unit math" style="top: 2%; left: 17%; width: 5%; height: 5%" onclick="show(330)">330</div>
+			<div class="unit math" style="top: 2%; left: 25%; width: 5%; height: 5%" onclick="show(331)">331</div>
+			<div class="unit math" style="top: 2%; left: 30.5%; width: 5%; height: 5%" onclick="show(332)">332</div>
+			<div class="unit math" style="top: 13.5%; left: 17.5%; width: 6%; height: 5.5%" onclick="show(337)">337</div>
+			<div class="unit math" style="top: 13.5%; left: 24.5%; width: 6%; height: 5.5%" onclick="show(336)">336</div>
+
+			<div class="unit cs" style="top: 79.5%; left: 33.5%; width: 20.5%; height: 15.5%" onclick="show(358)">348</div>
+			<div class="unit math" style="top: 79.5%; left: 53.5%; width: 13.5%; height: 15.5%" onclick="show(358)">351</div>
+		</div>
+
+		<div id="m" class="modal">
+			<div class="modal-card">
+				<span class="m-close" onclick="hide()">&times;</span>
+				<img id="m-img" class="m-img" src="" />
+				<div class="m-content">
+					<h2 id="m-title" style="margin: 0">Unidad</h2>
+					<div class="m-price" id="m-price"></div>
+					<hr />
+					<p><strong>Configuración:</strong> <span id="m-conf"></span></p>
+					<p><strong>Metraje:</strong> <span id="m-size"></span> m²</p>
+					<p style="font-size: 13px; color: #555">Vista privilegiada y acabados de primera calidad en el desarrollo Avery.</p>
+					<button style="width: 100%; padding: 15px; border: none; background: #2c3e50; color: white; border-radius: 6px; cursor: pointer">
+						Solicitar Información
+					</button>
+				</div>
+			</div>
+		</div>
+
+		<script>
+			const database = {
+				default: {
+					p: "$135,000",
+					c: "2 Hab / 1.5 Baños",
+					s: "88",
+					img: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=500&q=80",
+				},
+				303: {
+					p: "$155,000",
+					c: "3 Hab / 2 Baños",
+					s: "115",
+					img: "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=500&q=80",
+				},
+				366: {
+					p: "$225,000",
+					c: "4 Hab / 3 Baños",
+					s: "160",
+					img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=500&q=80",
+				},
+				311: {
+					p: "$180,000",
+					c: "3 Hab / 2.5 Baños",
+					s: "135",
+					img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=500&q=80",
+				},
+			};
+
+			function show(id) {
+				const info = database[id] || database["default"];
+				document.getElementById("m-title").innerText = "Unidad #" + id;
+				document.getElementById("m-price").innerText = info.p;
+				document.getElementById("m-conf").innerText = info.c;
+				document.getElementById("m-size").innerText = info.s;
+				document.getElementById("m-img").src = info.img;
+				document.getElementById("m").style.display = "block";
+			}
+
+			function hide() {
+				document.getElementById("m").style.display = "none";
+			}
+
+			window.onclick = function (e) {
+				if (e.target == document.getElementById("m")) hide();
+			};
+		</script>
+	</body>
+</html>
